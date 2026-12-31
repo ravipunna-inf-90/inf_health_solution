@@ -1,0 +1,91 @@
+table DimAuthorization
+	lineageTag: 52533abf-2f76-4727-8d4e-65f2c1e84adf
+
+	column AuthorizationKey
+		dataType: int64
+		lineageTag: 599259ab-614d-4340-80ab-1a90eeb887d8
+		summarizeBy: none
+		sourceColumn: AuthorizationKey
+
+	column AuthorizationType
+		dataType: string
+		lineageTag: 0626cfaf-1bfc-4a50-9404-b1d3434430fb
+		summarizeBy: none
+		sourceColumn: AuthorizationType
+
+	column AuthorizationStatus
+		dataType: string
+		lineageTag: 709cd013-5ec5-4190-8eb9-b10ef5aaf4e9
+		summarizeBy: none
+		sourceColumn: AuthorizationStatus
+
+	column AuthorizationRequiredFlag
+		dataType: int64
+		lineageTag: bb45c860-1f21-43c0-8061-ef5b1bac7a09
+		summarizeBy: sum
+		sourceColumn: AuthorizationRequiredFlag
+
+	column AuthorizationSource
+		dataType: string
+		lineageTag: 6cae4461-c3c3-4f4f-a4b9-e3a44c8d371a
+		summarizeBy: none
+		sourceColumn: AuthorizationSource
+
+	partition DimAuthorization = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [AuthorizationKey = Int64.Type, AuthorizationType = Text.Type, AuthorizationStatus = Text.Type, AuthorizationRequiredFlag = Int64.Type, AuthorizationSource = Text.Type], {
+						{-1, "Not Applicable", "Not Applicable", 0, "Not Applicable"},
+						{1, "Notice of Admission / Physician Certification", "Active", 0, "Medicare NOA Portal"},
+						{2, "Notice of Admission / Physician Certification", "Exhausted", 0, "Medicare NOA Portal"},
+						{3, "Notice of Admission / Physician Certification", "Expired", 0, "Medicare NOA Portal"},
+						{4, "Initial Authorization", "Active", 1, "Payer Portal"},
+						{5, "Initial Authorization", "Active", 1, "EDI 278 Request"},
+						{6, "Initial Authorization", "Active", 1, "Fax / Phone"},
+						{7, "Initial Authorization", "Exhausted", 1, "Payer Portal"},
+						{8, "Initial Authorization", "Exhausted", 1, "EDI 278 Request"},
+						{9, "Initial Authorization", "Exhausted", 1, "Fax / Phone"},
+						{10, "Initial Authorization", "Expired", 1, "Payer Portal"},
+						{11, "Initial Authorization", "Expired", 1, "EDI 278 Request"},
+						{12, "Initial Authorization", "Expired", 1, "Fax / Phone"},
+						{13, "Initial Authorization", "Partially Approved", 1, "Payer Portal"},
+						{14, "Initial Authorization", "Partially Approved", 1, "EDI 278 Request"},
+						{15, "Initial Authorization", "Partially Approved", 1, "Fax / Phone"},
+						{16, "Initial Authorization", "Denied", 1, "Payer Portal"},
+						{17, "Initial Authorization", "Denied", 1, "EDI 278 Request"},
+						{18, "Initial Authorization", "Denied", 1, "Fax / Phone"},
+						{19, "Concurrent Re-Authorization", "Active", 1, "Payer Portal"},
+						{20, "Concurrent Re-Authorization", "Active", 1, "EDI 278 Request"},
+						{21, "Concurrent Re-Authorization", "Active", 1, "Fax / Phone"},
+						{22, "Concurrent Re-Authorization", "Exhausted", 1, "Payer Portal"},
+						{23, "Concurrent Re-Authorization", "Exhausted", 1, "EDI 278 Request"},
+						{24, "Concurrent Re-Authorization", "Exhausted", 1, "Fax / Phone"},
+						{25, "Concurrent Re-Authorization", "Expired", 1, "Payer Portal"},
+						{26, "Concurrent Re-Authorization", "Expired", 1, "EDI 278 Request"},
+						{27, "Concurrent Re-Authorization", "Expired", 1, "Fax / Phone"},
+						{28, "Concurrent Re-Authorization", "Partially Approved", 1, "Payer Portal"},
+						{29, "Concurrent Re-Authorization", "Partially Approved", 1, "EDI 278 Request"},
+						{30, "Concurrent Re-Authorization", "Partially Approved", 1, "Fax / Phone"},
+						{31, "Concurrent Re-Authorization", "Denied", 1, "Payer Portal"},
+						{32, "Concurrent Re-Authorization", "Denied", 1, "EDI 278 Request"},
+						{33, "Concurrent Re-Authorization", "Denied", 1, "Fax / Phone"},
+						{34, "Retro Authorization", "Active", 1, "Payer Portal"},
+						{35, "Retro Authorization", "Active", 1, "EDI 278 Request"},
+						{36, "Retro Authorization", "Active", 1, "Fax / Phone"},
+						{37, "Retro Authorization", "Exhausted", 1, "Payer Portal"},
+						{38, "Retro Authorization", "Exhausted", 1, "EDI 278 Request"},
+						{39, "Retro Authorization", "Exhausted", 1, "Fax / Phone"},
+						{40, "Retro Authorization", "Expired", 1, "Payer Portal"},
+						{41, "Retro Authorization", "Expired", 1, "EDI 278 Request"},
+						{42, "Retro Authorization", "Expired", 1, "Fax / Phone"},
+						{43, "Retro Authorization", "Partially Approved", 1, "Payer Portal"},
+						{44, "Retro Authorization", "Partially Approved", 1, "EDI 278 Request"},
+						{45, "Retro Authorization", "Partially Approved", 1, "Fax / Phone"},
+						{46, "Retro Authorization", "Denied", 1, "Payer Portal"},
+						{47, "Retro Authorization", "Denied", 1, "EDI 278 Request"},
+						{48, "Retro Authorization", "Denied", 1, "Fax / Phone"}
+					})
+				in
+					Source
+
