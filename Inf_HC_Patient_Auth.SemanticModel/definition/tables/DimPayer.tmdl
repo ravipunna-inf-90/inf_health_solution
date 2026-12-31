@@ -1,0 +1,213 @@
+table DimPayer
+	lineageTag: 350fd942-21d3-4b4d-9d45-02137f77cc38
+
+	column PayerKey
+		dataType: int64
+		lineageTag: 18ec7153-c357-4a59-b52c-698276d63169
+		summarizeBy: none
+		sourceColumn: PayerKey
+
+	column PayerID
+		dataType: string
+		lineageTag: e7314ba6-a8e2-432b-b467-863188dc7e84
+		summarizeBy: none
+		sourceColumn: PayerID
+
+	column PayerName
+		dataType: string
+		lineageTag: 6681ee6a-1e8f-4ad0-9570-0eabc91be163
+		summarizeBy: none
+		sourceColumn: PayerName
+
+	column PayerType
+		dataType: string
+		lineageTag: 11dbbf0c-d17b-4c3a-82f5-d9780849906b
+		summarizeBy: none
+		sourceColumn: PayerType
+
+	column PayerCategory
+		dataType: string
+		lineageTag: 69852919-7e78-4dc0-bdcc-01f5ec49be29
+		summarizeBy: none
+		sourceColumn: PayerCategory
+
+	column MedicarePlanType
+		dataType: string
+		lineageTag: c0829f78-fbf6-431e-b33a-86d9c0429129
+		summarizeBy: none
+		sourceColumn: MedicarePlanType
+
+	column MedicaidProgramType
+		dataType: string
+		lineageTag: 6d16a454-c0e4-4ee6-adc0-40b2adba685f
+		summarizeBy: none
+		sourceColumn: MedicaidProgramType
+
+	column CommercialPlanType
+		dataType: string
+		lineageTag: 3593bf08-943d-41e0-bbe9-9ceca5217c32
+		summarizeBy: none
+		sourceColumn: CommercialPlanType
+
+	column State
+		dataType: string
+		lineageTag: c3077058-f465-4f52-87e5-695d3a583780
+		summarizeBy: none
+		sourceColumn: State
+
+	column IsActive
+		dataType: int64
+		lineageTag: 7bb24ee7-9184-4792-9289-1442069266eb
+		summarizeBy: sum
+		sourceColumn: IsActive
+
+	column EffectiveStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 63f34f7e-cf77-40f3-beac-4e4347a6a728
+		summarizeBy: none
+		sourceColumn: EffectiveStartDate
+
+		variation Variation
+			isDefault
+			relationship: c0026568-054e-4b1e-bd35-b26d7e727ad4
+			defaultHierarchy: LocalDateTable_f6c3c104-318b-45ee-8843-950fa9eb7c2e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EffectiveEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7dcc49b5-8cea-454a-bccc-d6dff2e3d061
+		summarizeBy: none
+		sourceColumn: EffectiveEndDate
+
+		variation Variation
+			isDefault
+			relationship: f4d54904-f480-4913-ace0-4d864e2184ed
+			defaultHierarchy: LocalDateTable_2c42723d-e88c-4768-bd58-bd301b7893b0.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsCurrent
+		dataType: int64
+		lineageTag: 8891f526-1999-457d-87f5-fabf0cf73797
+		summarizeBy: sum
+		sourceColumn: IsCurrent
+
+	partition DimPayer = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [PayerKey = Int64.Type, PayerID = Text.Type, PayerName = Text.Type, PayerType = Text.Type, PayerCategory = Text.Type, MedicarePlanType = Text.Type, MedicaidProgramType = Text.Type, CommercialPlanType = Text.Type, State = Text.Type, IsActive = Int64.Type, EffectiveStartDate = Date.Type, EffectiveEndDate = Date.Type, IsCurrent = Int64.Type], {
+						{-1, "PAY-UNK", "Unknown", "Unknown", "Unknown", "Unknown", "Unknown", "Unknown", "Unknown", 0, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{1, "PAY-0001", "Medicare Fee-for-Service - Northeast Atlantic Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{2, "PAY-0002", "Medicare Fee-for-Service - Mid-Atlantic Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{3, "PAY-0003", "Medicare Fee-for-Service - Florida Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{4, "PAY-0004", "Medicare Fee-for-Service - Southeast Central Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{5, "PAY-0005", "Medicare Fee-for-Service - Great Lakes Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{6, "PAY-0006", "Medicare Fee-for-Service - Ohio Valley Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{7, "PAY-0007", "Medicare Fee-for-Service - South Central Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{8, "PAY-0008", "Medicare Fee-for-Service - Pacific and Mountain Jurisdiction", "Medicare FFS", "Government - Medicare", "Traditional Medicare (Part A/B)", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{9, "PAY-0009", "Arizona Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "Arizona", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{10, "PAY-0010", "California Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "California", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{11, "PAY-0011", "Colorado Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "Colorado", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{12, "PAY-0012", "Florida Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "Florida", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{13, "PAY-0013", "Georgia Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "Georgia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{14, "PAY-0014", "Illinois Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "Illinois", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{15, "PAY-0015", "Massachusetts Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "Massachusetts", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{16, "PAY-0016", "Michigan Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "Michigan", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{17, "PAY-0017", "North Carolina Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "North Carolina", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{18, "PAY-0018", "New Jersey Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "New Jersey", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{19, "PAY-0019", "New York Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "New York", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{20, "PAY-0020", "Ohio Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "Ohio", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{21, "PAY-0021", "Pennsylvania Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "Pennsylvania", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{22, "PAY-0022", "Tennessee Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "Tennessee", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{23, "PAY-0023", "Texas Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "Texas", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{24, "PAY-0024", "Virginia Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Fee-for-Service", "N/A", "Virginia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{25, "PAY-0025", "Washington Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Managed Care (MCO)", "N/A", "Washington", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{26, "PAY-0026", "Wisconsin Medicaid", "Medicaid", "Government - Medicaid", "N/A", "Medicaid Waiver (HCBS)", "N/A", "Wisconsin", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{27, "PAY-0027", "Keystone Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{28, "PAY-0028", "Keystone Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Florida", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{29, "PAY-0029", "Summit Care Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Virginia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{30, "PAY-0030", "Summit Care Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{31, "PAY-0031", "Blue Ridge Health Plan Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{32, "PAY-0032", "Blue Ridge Health Plan Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Georgia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{33, "PAY-0033", "Heritage Senior Care Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{34, "PAY-0034", "Heritage Senior Care Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{35, "PAY-0034", "Heritage Senior Care Medicare Advantage PPO (Rebranded 2025)", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{36, "PAY-0035", "Liberty Medicare Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Arizona", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{37, "PAY-0036", "Liberty Medicare Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{38, "PAY-0037", "Patriot Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "New York", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{39, "PAY-0038", "Patriot Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{40, "PAY-0039", "Pinnacle Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{41, "PAY-0040", "Pinnacle Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{42, "PAY-0041", "Horizon Senior Plans Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Pennsylvania", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{43, "PAY-0042", "Horizon Senior Plans Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{44, "PAY-0043", "Evergreen Health Plans Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{45, "PAY-0044", "Evergreen Health Plans Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Virginia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{46, "PAY-0045", "Atlas Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{47, "PAY-0046", "Atlas Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "New York", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{48, "PAY-0047", "Beacon Health Plan Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Georgia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{49, "PAY-0048", "Beacon Health Plan Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{50, "PAY-0049", "Cardinal Care Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{51, "PAY-0050", "Cardinal Care Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "North Carolina", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{52, "PAY-0051", "Sterling Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{53, "PAY-0052", "Sterling Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{54, "PAY-0053", "Lakeshore Health Plan Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{55, "PAY-0054", "Lakeshore Health Plan Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Arizona", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{56, "PAY-0055", "Prairie Health Medicare Advantage HMO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - HMO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{57, "PAY-0056", "Prairie Health Medicare Advantage PPO", "Medicare Advantage", "Government - Medicare", "Medicare Advantage - PPO", "N/A", "N/A", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{58, "PAY-0057", "Redwood Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{59, "PAY-0058", "Redwood Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Tennessee", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{60, "PAY-0059", "Coastal Health Partners PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{61, "PAY-0060", "Coastal Health Partners HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Massachusetts", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{62, "PAY-0061", "Granite State Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Virginia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{63, "PAY-0062", "Granite State Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{64, "PAY-0063", "Magnolia Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{65, "PAY-0063", "Magnolia Health PPO (Rebranded 2025)", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{66, "PAY-0064", "Magnolia Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "North Carolina", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{67, "PAY-0065", "Lone Star Health Plan PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Pennsylvania", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{68, "PAY-0066", "Lone Star Health Plan HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{69, "PAY-0067", "Mountain West Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Illinois", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{70, "PAY-0067", "Mountain West Health PPO (Rebranded 2025)", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Illinois", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{71, "PAY-0068", "Mountain West Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{72, "PAY-0069", "Great Lakes Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{73, "PAY-0070", "Great Lakes Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{74, "PAY-0071", "Capital Health Plan PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Virginia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{75, "PAY-0072", "Capital Health Plan HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Georgia", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{76, "PAY-0073", "Empire Choice Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{77, "PAY-0074", "Empire Choice Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Florida", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{78, "PAY-0075", "Sunbelt Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Virginia", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{79, "PAY-0075", "Sunbelt Health PPO (Rebranded 2025)", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Virginia", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{80, "PAY-0076", "Sunbelt Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{81, "PAY-0077", "Northstar Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{82, "PAY-0078", "Northstar Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{83, "PAY-0079", "Gateway Health Plan PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{84, "PAY-0080", "Gateway Health Plan HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{85, "PAY-0080", "Gateway Health Plan HMO (Rebranded 2025)", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Multi-State", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{86, "PAY-0081", "Harbor Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Texas", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{87, "PAY-0082", "Harbor Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Michigan", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{88, "PAY-0083", "Frontier Health PPO", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2018, 1, 1), #date(2024, 12, 31), 0},
+						{89, "PAY-0083", "Frontier Health PPO (Rebranded 2025)", "Commercial", "Commercial", "N/A", "N/A", "PPO", "Multi-State", 1, #date(2025, 1, 1), #date(9999, 12, 31), 1},
+						{90, "PAY-0084", "Frontier Health HMO", "Commercial", "Commercial", "N/A", "N/A", "HMO", "Florida", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{91, "PAY-0085", "Self-Pay / Private Pay", "Other", "Self-Pay and Other", "N/A", "N/A", "Self-Pay", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{92, "PAY-0086", "Charity Care (Financial Assistance)", "Other", "Self-Pay and Other", "N/A", "N/A", "Charity", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{93, "PAY-0087", "Veterans Affairs Community Care - East", "Other", "Government - Other", "N/A", "N/A", "Veterans Affairs", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{94, "PAY-0088", "Veterans Affairs Community Care - Central", "Other", "Government - Other", "N/A", "N/A", "Veterans Affairs", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{95, "PAY-0089", "Veterans Affairs Community Care - West", "Other", "Government - Other", "N/A", "N/A", "Veterans Affairs", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{96, "PAY-0090", "TRICARE for Life", "Other", "Government - Other", "N/A", "N/A", "TRICARE", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{97, "PAY-0091", "Texas Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "Texas", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{98, "PAY-0092", "California Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "California", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{99, "PAY-0093", "Florida Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "Florida", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{100, "PAY-0094", "New York Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "New York", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{101, "PAY-0095", "Pennsylvania Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "Pennsylvania", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{102, "PAY-0096", "Ohio Workers' Compensation Carrier", "Other", "Commercial", "N/A", "N/A", "Workers' Compensation", "Ohio", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{103, "PAY-0097", "Allied Long-Term Care Insurance", "Other", "Commercial", "N/A", "N/A", "Long-Term Care Insurance", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{104, "PAY-0098", "Continental Long-Term Care Insurance", "Other", "Commercial", "N/A", "N/A", "Long-Term Care Insurance", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{105, "PAY-0099", "Fidelity Senior Care Insurance", "Other", "Commercial", "N/A", "N/A", "Long-Term Care Insurance", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1},
+						{106, "PAY-0100", "Auto / Liability (PIP) Carrier", "Other", "Commercial", "N/A", "N/A", "Auto / Liability", "Multi-State", 1, #date(2018, 1, 1), #date(9999, 12, 31), 1}
+					})
+				in
+					Source
+

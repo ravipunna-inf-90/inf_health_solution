@@ -1,0 +1,50 @@
+relationship 3584db55-735f-4bbe-b693-8c32b5ae02cc
+	fromColumn: FactAuthorization.AuthorizationKey
+	toColumn: DimAuthorization.AuthorizationKey
+
+relationship 1e75d029-d744-4dd8-b36d-f8f8598af495
+	fromColumn: FactAuthorization.PatientKey
+	toColumn: DimPatient.PatientKey
+
+relationship 69a5bd1c-ae1c-4dc9-bda3-9fbbe5b87609
+	fromColumn: FactAuthorization.PayerKey
+	toColumn: DimPayer.PayerKey
+
+relationship 11d0f1f1-099a-4860-a090-1b9874e5559a
+	fromColumn: FactAuthorization.ServiceLineKey
+	toColumn: DimServiceLine.ServiceLineKey
+
+relationship df18b026-1da9-4c73-a33e-c5103df2ed72
+	fromColumn: FactAuthorization.RequestDateKey
+	toColumn: DimDate.DateKey
+
+relationship e5ba61c5-b1d0-46d1-96c4-a187558b020d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.FullDate
+	toColumn: LocalDateTable_884ba16d-0175-4b4e-b7d5-d7c44855c26e.Date
+
+relationship edc288e8-5a41-431d-892a-4ab4652ef657
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPatient.DateOfBirth
+	toColumn: LocalDateTable_905bc9ec-d9f6-4633-91e0-f8dc148e41f7.Date
+
+relationship 10abea8a-e7e2-48ef-bfcb-29c59acbf21d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPatient.EffectiveStartDate
+	toColumn: LocalDateTable_d079bf5d-5d26-4531-8404-01d42cbf9d74.Date
+
+relationship 3a06ba91-1283-4839-bb7e-2be9315e276b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPatient.EffectiveEndDate
+	toColumn: LocalDateTable_81a56037-b7e1-4b61-b542-a75701b56ddc.Date
+
+relationship c0026568-054e-4b1e-bd35-b26d7e727ad4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPayer.EffectiveStartDate
+	toColumn: LocalDateTable_f6c3c104-318b-45ee-8843-950fa9eb7c2e.Date
+
+relationship f4d54904-f480-4913-ace0-4d864e2184ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimPayer.EffectiveEndDate
+	toColumn: LocalDateTable_2c42723d-e88c-4768-bd58-bd301b7893b0.Date
+

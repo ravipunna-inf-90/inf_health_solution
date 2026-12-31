@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimAuthorization","DimDate","DimPatient","DimPayer","DimServiceLine","FactAuthorization"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimAuthorization
+ref table DimDate
+ref table DimPatient
+ref table DimPayer
+ref table DimServiceLine
+ref table FactAuthorization
+ref table DateTableTemplate_faf737cd-1d8a-484c-b9f5-d3c26f96ce2a
+ref table LocalDateTable_884ba16d-0175-4b4e-b7d5-d7c44855c26e
+ref table LocalDateTable_905bc9ec-d9f6-4633-91e0-f8dc148e41f7
+ref table LocalDateTable_d079bf5d-5d26-4531-8404-01d42cbf9d74
+ref table LocalDateTable_81a56037-b7e1-4b61-b542-a75701b56ddc
+ref table LocalDateTable_f6c3c104-318b-45ee-8843-950fa9eb7c2e
+ref table LocalDateTable_2c42723d-e88c-4768-bd58-bd301b7893b0
+
